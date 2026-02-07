@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>for qahar &lt;3</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffb6d5, #ffd6e8);
+    font-family: "Comic Sans MS", cursive;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .slide {
+    text-align: center;
+    font-size: 26px;
+    padding: 30px;
+    color: #b30059;
+  }
+
+  button {
+    margin: 15px;
+    padding: 12px 28px;
+    font-size: 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .yes {
+    background: #ff4d94;
+    color: white;
+  }
+
+  .no {
+    background: #777;
+    color: white;
+    position: absolute;
+  }
+
+  .heart {
+    position: absolute;
+    color: pink;
+    animation: float 3s linear forwards;
+  }
+
+  @keyframes float {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-700px); opacity: 0; }
+  }
+
+  .shake {
+    animation: shake 0.3s;
+  }
+
+  @keyframes shake {
+    0% { transform: translate(6px); }
+    25% { transform: translate(-6px); }
+    50% { transform: translate(6px); }
+    75% { transform: translate(-6px); }
+    100% { transform: translate(0); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="slide" id="slide"></div>
+
+<!-- sound effects -->
+<audio id="noSound" src="https://freesound.org/data/previews/331/331912_3248244-lq.mp3"></audio>
+<audio id="yesSound" src="https://freesound.org/data/previews/341/341695_3248244-lq.mp3"></audio>
+
+<script>
+let step = 0;
+const slides = [
+  "hallo. this took some time to write",
+  "but i wanted to write this for you",
+  "it's a very important question..... 😢😢😅😅",
+  `will you be my valentine? <3 <br><br>
+   <button class="yes" onclick="yesClick()">yes 💗</button>
+   <button class="no" id="noBtn">no 🙄</button>`
+];
+
+const slideDiv = document.getElementById("slide");
+slideDiv.innerHTML = slides[step];
+
+document.body.addEventListener("click", () => {
+  if (step < 3) {
+    step++;
+    slideDiv.innerHTML = slides[step];
+    if (step === 3) setupNoButton();
+  }
+});
+
+function setupNoButton() {
+  const noBtn = document.getElementById("noBtn");
+  noBtn.addEventListener("mouseenter", moveNo);
+  noBtn.addEventListener("click", explode);
+}
+
+function moveNo() {
+  const noBtn = document.getElementById("noBtn");
+  // runaway faster
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  // play sound effect
+  document.getElementById("noSound").play();
+}
+
+function explode() {
+  document.body.classList.add("shake");
+  setTimeout(() => document.body.classList.remove("shake"), 300);
+
+  for (let i = 0; i < 25; i++) {
+    createHeart("💥");
+  }
+}
+
+function yesClick() {
+  document.getElementById("yesSound").play();
+  slideDiv.innerHTML = "YAYYYY 💖💖💖<br>happy valentine’s day &lt;3";
+  setInterval(() => createHeart("💗"), 120);
+}
+
+function createHeart(symbol) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = symbol;
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.bottom = "0px";
+  heart.style.fontSize = Math.random() * 35 + 20 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 3000);
+}
+</script>
+</body>
+</html>
